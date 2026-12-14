@@ -1,7 +1,7 @@
 {
   "name": "no-cows",
-  "version": "1.0.0+4f997fb4410c",
-  "description": "The no-cows board in Claude: what is next, cards, goals, the Story, Jev's lessons, filing items, and board management (claim, move, comment, label, propose, open a PR), through the no-cows MCP connector. Your admin installs it once; everyone has it.",
+  "version": "1.0.1+4f997fb4410c",
+  "description": "The no-cows board in Claude: what is next, cards, goals, the Story, Jev's lessons, filing items, and board management (claim, move, comment, label, propose, open a PR), through the no-cows MCP connector. Your admin installs it once; everyone has it. Some of its tools post, publish, close, delete or change access on the no-cows board and in Forgejo, and none of them moves money; the README section \"What this server's tools can do\" lists each one.",
   "author": {
     "name": "Guten Group",
     "url": "https://no-cows.com"
