@@ -1,7 +1,7 @@
 {
   "_comment": "Tool-to-group map for the README section and plugin.json sentence. Read by scripts/generate.py; generation fails if a catalog tool has no group here. Every tool in \"read_only\" must be marked readOnlyHint in the catalog.",
   "heading": "What this server's tools can do",
-  "intro": "The no-cows connector (`{server}`) is a board. Most of its tools only read. The tools below change something. What a call may do depends on the key you signed in with: a call your key is not allowed to make is refused, and some tools work only from a key a workspace owner made. The connected server's own tool list always wins over this page.",
+  "intro": "The no-cows connector (`{server}`) is a board. Some of its tools only read. The tools below change something. What a call may do depends on the key you signed in with: a call your key is not allowed to make is refused, and some tools work only from a key a workspace owner made. The connected server's own tool list always wins over this page.",
   "groups": [
     {
       "id": "publish",
@@ -23,7 +23,7 @@
           "tools": [
             "file_item"
           ],
-          "text": "files a new issue in a repo of the workspace."
+          "text": "files a new issue in a repo of the workspace. It may set the labels `backlog`, `cost:<slug>` and, from an owner-made key only, `agent:go` (which lets a bot pick the card up)."
         },
         {
           "tools": [
@@ -83,7 +83,7 @@
           "tools": [
             "post_bot_reply"
           ],
-          "text": "posts a message in a bot's room, visible to workspace members."
+          "text": "posts a message in a bot's room, visible to workspace members; an @name in it notifies that member."
         },
         {
           "tools": [
@@ -137,7 +137,7 @@
           "tools": [
             "release_card"
           ],
-          "text": "lets go of a claimed card. With `close=true` and outcome `done` it closes the issue."
+          "text": "lets go of a claimed card. With `close=true` and outcome `done` it closes the issue; outcome `failed` comments why and labels the card needs-info."
         },
         {
           "tools": [
