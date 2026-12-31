@@ -42,7 +42,6 @@ The no-cows connector (`https://no-cows.com/mcp`) is a board. Some of its tools 
 - `open_pr`: opens a pull request for a card the bot has claimed.
 - `edit_pr`: changes the title or body of a pull request the same bot opened.
 - `attach_to_card`: attaches a private file (image or PDF) to a card.
-- `vp_pass`: posts a success commit status on an open pull request; only the key labelled production-vp can call it.
 
 **Runner-only tools (they exist on the server for the no-cows runner; this plugin's skills do not use them)**
 
@@ -56,6 +55,7 @@ The no-cows connector (`https://no-cows.com/mcp`) is a board. Some of its tools 
 
 **Closes or deletes**
 
+- `edit_card`: closes or reopens a card, including one whose issue is on GitHub; on cards kept in No-Cows it also changes the title, description and assignees.
 - `forget_lesson`: forgets a Jev lesson for good, and it cannot be brought back. It needs two calls: the first only previews, and the second, with `confirm=true` and the token, deletes.
 - `release_card`: lets go of a claimed card. With `close=true` and outcome `done` it closes the issue; outcome `failed` comments why and labels the card needs-info.
 - `undo_meeting_change`: undoes what a meeting did to the board. Cards it filed are closed with a note and never deleted.

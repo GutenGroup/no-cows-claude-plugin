@@ -66,12 +66,6 @@
             "attach_to_card"
           ],
           "text": "attaches a private file (image or PDF) to a card."
-        },
-        {
-          "tools": [
-            "vp_pass"
-          ],
-          "text": "posts a success commit status on an open pull request; only the key labelled production-vp can call it."
         }
       ]
     },
@@ -127,6 +121,12 @@
       "id": "close",
       "title": "Closes or deletes",
       "items": [
+        {
+          "tools": [
+            "edit_card"
+          ],
+          "text": "closes or reopens a card, including one whose issue is on GitHub; on cards kept in No-Cows it also changes the title, description and assignees."
+        },
         {
           "tools": [
             "forget_lesson"

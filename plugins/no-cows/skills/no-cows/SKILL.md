@@ -2,7 +2,7 @@
 name: no-cows
 description: Work a team's no-cows board (cards over Forgejo issues, ordered by Jev against the Goals) through the no-cows MCP server. Use when the user asks what is next on the board, to find, read, move, lock, claim or release a card, to file a new item, to read or propose goals, the Story or Jev's lessons, or when a coding agent works cards end to end (claim, branch, pull request, release). Skip it when the question is not about a no-cows board.
 metadata:
-  catalog_hash: "5bb3b398bfe9"
+  catalog_hash: "81bda7c52006"
   server_url: "https://no-cows.com/mcp"
   version: "1"
 ---
@@ -50,7 +50,7 @@ The error (code `insufficient_scope`) names the missing area and the fix in `det
 
 **Project Brain.** `brain_search` (search active entries for a project), `brain_read` (one entry by id), `brain_write` (add or edit an entry; needs the `board` area). Entries are project-scoped: decisions, facts, people, lessons and screen feedback. An agent run for a project sees the top relevant Brain entries automatically.
 
-**Move work.** `move_card` (now, next, later), `lock_card` and `unlock_card` (a lock is a hard rule: nothing moves or claims a locked card), `clear_hold` (owner keys only: lets Jev place a hand-moved card again; a hold never blocks a claim), `claim_card` and `unclaim_card`. `comment_card` appends a comment to a card as a trail row attributed to this key (optional `asked_by` names who asked); it changes nothing else on the card. `attach_to_card` uploads a private PNG, JPG, WebP, HEIC or PDF to a card as a Forgejo issue asset; `list_card_attachments` lists them.
+**Move work.** `move_card` (now, next, later), `lock_card` and `unlock_card` (a lock is a hard rule: nothing moves or claims a locked card), `clear_hold` (owner keys only: lets Jev place a hand-moved card again; a hold never blocks a claim), `claim_card` and `unclaim_card`. `comment_card` appends a comment to a card as a trail row attributed to this key (optional `asked_by` names who asked); it changes nothing else on the card. `attach_to_card` uploads a private PNG, JPG, WebP, HEIC or PDF to a card; `list_card_attachments` lists them. Where a repo's cards are kept in No-Cows, `read_card` also returns the description and comments, `comment_card` adds a real comment, and `edit_card` changes the title, description, open or closed state and assignees. To close or reopen any card, on No-Cows or GitHub, use `edit_card` with `state` (and `reason`). Never open an issue on the code host for such a repo; use `file_item`.
 
 **Dispatch (owner keys only).** `label_card` adds or removes `agent:go` and nothing else; it refuses a card with `risk:high` or `agent:working`, or one locked or held. `grant_bot` lends a registered bot to the workspace for 1 to 90 days.
 
@@ -74,7 +74,7 @@ The error (code `insufficient_scope`) names the missing area and the fix in `det
 
 **Screenshot batch review.** `list_batches` lists screenshot review batches for one project. `get_batch_item` returns one image (as an MCP image in the content array), its questions, the current human answer, the agent's pre-filled opinion and the opinion status. `batch_progress` gives the counts for a batch. A person reviews through the web screen; an agent with the `board` area can call `submit_batch_answer` to save the human's answer or mark an image `no_issue`. Images are private: only workspace members can fetch them.
 
-**PR review queue.** `review_queue` lists the open PRs waiting for a person: risk level 3 (High) and 4 (Very high), highest first, each with its risk areas. Levels 1-2 merge on green; sensitive paths (auth, billing, secrets, infra, deploy, prod migrations) are always level 4. `read_card` and `repo_state` carry each PR's level and areas.
+**PR review queue.** `review_queue` lists the open PRs at risk level 3 (High) and 4 (Very high), highest first, each with its risk areas. These are informational: they merge on green unless the operator switches risk holds on (off by default). Sensitive paths (auth, billing, secrets, infra, deploy, prod migrations) are level 4. `read_card` and `repo_state` carry each PR's level and areas.
 
 **Machines and workers.** `list_machines` lists the computers this workspace connected for agent workers (name, status, last seen, capacity; never a key), and `list_workers` lists the agent workers on them (owner, machine, status, last error). Read-only: connecting machines and starting workers is done in Workspace settings. `set_seat_pause` (owner keys only) pauses or unpauses a seat globally; a paused seat gets no new Cursor launches in any workspace, but its running agents and open assignments keep working and are pulled back normally.
 
